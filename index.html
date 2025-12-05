@@ -1,107 +1,654 @@
-# Privacy Policy for RemoteOne
+<!DOCTYPE html>
+<html lang="en">
 
-**Last Updated:** December 2025
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - RemoteOne</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e17;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #06b6d4;
+            --accent-glow: rgba(6, 182, 212, 0.15);
+            --border: #1e293b;
+            --gradient-start: #06b6d4;
+            --gradient-end: #8b5cf6;
+        }
 
-## Introduction
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-RemoteOne ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, and safeguard your information when you use our mobile application.
+        html {
+            scroll-behavior: smooth;
+        }
 
-## Information We Collect
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
 
-### Local Device Data
-- **Device Information:** Names and IP addresses of devices you connect to (stored locally on your device only)
-- **Pairing Credentials:** Authentication tokens for paired devices (stored securely using encrypted storage)
-- **App Preferences:** Your settings like theme preference, haptic feedback settings, and preferred devices
+        /* Animated background */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
 
-### Advertising Data
-Our app displays advertisements provided by third-party advertising networks (such as Google AdMob). These advertising partners may collect:
-- **Device identifiers** (such as advertising ID)
-- **IP address**
-- **General location data** (country/region level)
-- **App usage data** for ad personalization
-- **Device information** (device type, operating system)
+        .bg-pattern::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background:
+                radial-gradient(ellipse 800px 600px at 20% 30%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 600px 400px at 80% 70%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
 
-For more information about how our advertising partners collect and use data, please refer to:
-- Google AdMob Privacy Policy: https://policies.google.com/privacy
+        @keyframes float {
 
-## How We Use Information
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
 
-### Local Data Usage
-- To discover and connect to devices on your local network
-- To remember your paired devices for quick reconnection
-- To save your app preferences
-- To provide remote control functionality
+            50% {
+                transform: translate(-20px, 20px) rotate(2deg);
+            }
+        }
 
-### Advertising Data Usage
-- To display relevant advertisements
-- To measure ad performance
-- To prevent fraud and ensure ad quality
+        /* Grid overlay */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
 
-## Data Storage
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
 
-### Local Storage
-All app-specific data (device pairings, preferences, credentials) is stored locally on your device. We do NOT:
-- Send your device pairing data to external servers
-- Collect analytics or usage data about your remote control activities
-- Share your device information with third parties
-- Track your physical location
+        /* Header */
+        header {
+            padding: 80px 0 60px;
+            text-align: center;
+            position: relative;
+        }
 
-### Advertising Data
-Advertising-related data is processed by our third-party advertising partners according to their respective privacy policies. You can opt out of personalized advertising through your device settings:
-- **Android:** Settings > Google > Ads > Opt out of Ads Personalization
-- **iOS:** Settings > Privacy > Advertising > Limit Ad Tracking
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            padding: 12px 24px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
 
-## Data Security
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
 
-We use industry-standard encryption to protect sensitive data:
-- Pairing credentials are stored using Flutter Secure Storage
-- On Android: Encrypted SharedPreferences with AES encryption
-- On iOS: Keychain with first_unlock accessibility
+        .logo-icon svg {
+            width: 18px;
+            height: 18px;
+            fill: white;
+        }
 
-## Network Permissions
+        h1 {
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
 
-RemoteOne requires local network access to:
-- Discover devices using SSDP/UPnP protocols
-- Communicate with smart TVs and media devices
-- Send remote control commands
+        .last-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
 
-We only communicate with devices on your local network. Internet access is used solely for displaying advertisements.
+        .last-updated::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
 
-## Third-Party Services
+        @keyframes pulse {
 
-Our app uses the following third-party services:
-- **Google AdMob:** For displaying advertisements. AdMob may collect device information and use cookies or similar technologies for ad personalization.
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
 
-## Children's Privacy
+            50% {
+                opacity: 0.5;
+                transform: scale(1.2);
+            }
+        }
 
-Our app is not directed at children under 13 years of age. We do not knowingly collect personal information from children under 13. If you believe we have collected information from a child under 13, please contact us immediately.
+        /* Main content */
+        main {
+            padding-bottom: 100px;
+        }
 
-## Your Rights
+        /* Section styling */
+        section {
+            margin-bottom: 48px;
+            padding: 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
 
-You have the right to:
-- **Delete all stored data** by clearing app data or uninstalling the app
-- **Remove individual paired devices** from within the app
-- **Opt out of personalized ads** through your device settings
-- **Control what devices you connect to**
+        section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
 
-## Changes to This Privacy Policy
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
 
-We may update this Privacy Policy from time to time. We will notify you of any changes by updating the "Last Updated" date at the top of this policy. We encourage you to review this Privacy Policy periodically.
+        section:hover::before {
+            opacity: 1;
+        }
 
-## Consent
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-By using RemoteOne, you consent to:
-- The local storage of device and pairing information on your device
-- The display of advertisements and the associated data collection by our advertising partners
-- This Privacy Policy and its terms
+        h2::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, var(--gradient-start), var(--gradient-end));
+            border-radius: 2px;
+        }
 
-## Contact Us
+        h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent);
+            margin: 24px 0 12px;
+            padding-left: 16px;
+            border-left: 2px solid var(--accent);
+        }
 
-If you have any questions about this Privacy Policy, please contact us at:
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
 
-**Email:** sagarrawatuk2@gmail.com
+        p:last-child {
+            margin-bottom: 0;
+        }
 
----
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0;
+        }
 
-*This privacy policy is effective as of December 2025.*
+        li {
+            color: var(--text-secondary);
+            padding: 10px 0 10px 32px;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
 
+        li:last-child {
+            border-bottom: none;
+        }
+
+        li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--accent-glow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        li::after {
+            content: '→';
+            position: absolute;
+            left: 4px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent);
+            font-size: 0.8rem;
+        }
+
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+            word-break: break-all;
+        }
+
+        a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        /* Code/technical text */
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: var(--bg-secondary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        /* Highlight box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .highlight-box p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        /* Contact section special styling */
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-card), rgba(6, 182, 212, 0.05));
+        }
+
+        .contact-section h2 {
+            justify-content: center;
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-top: 16px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .email-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+            text-decoration: none;
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer em {
+            font-style: normal;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            header {
+                padding: 60px 0 40px;
+            }
+
+            section {
+                padding: 24px;
+                margin-bottom: 24px;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            .logo {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+        }
+
+        /* Scroll animations */
+        section {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        section:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        section:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        section:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        section:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        section:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        section:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        section:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        section:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        section:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        section:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        section:nth-child(11) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-pattern"></div>
+    <div class="grid-overlay"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zM9 7h6v2H9V7zm0 4h6v2H9v-2z" />
+                    </svg>
+                </div>
+                RemoteOne
+            </div>
+            <h1>Privacy Policy</h1>
+            <span class="last-updated">Last Updated: December 2025</span>
+        </header>
+
+        <main>
+            <section>
+                <h2>Introduction</h2>
+                <p>RemoteOne ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy
+                    explains how we collect, use, and safeguard your information when you use our mobile application.
+                </p>
+            </section>
+
+            <section>
+                <h2>Information We Collect</h2>
+
+                <h3>Local Device Data</h3>
+                <ul>
+                    <li><strong>Device Information:</strong> Names and IP addresses of devices you connect to (stored
+                        locally on your device only)</li>
+                    <li><strong>Pairing Credentials:</strong> Authentication tokens for paired devices (stored securely
+                        using encrypted storage)</li>
+                    <li><strong>App Preferences:</strong> Your settings like theme preference, haptic feedback settings,
+                        and preferred devices</li>
+                </ul>
+
+                <h3>Advertising Data</h3>
+                <p>Our app displays advertisements provided by third-party advertising networks (such as Google AdMob).
+                    These advertising partners may collect:</p>
+                <ul>
+                    <li><strong>Device identifiers</strong> (such as advertising ID)</li>
+                    <li><strong>IP address</strong></li>
+                    <li><strong>General location data</strong> (country/region level)</li>
+                    <li><strong>App usage data</strong> for ad personalization</li>
+                    <li><strong>Device information</strong> (device type, operating system)</li>
+                </ul>
+                <p>For more information about how our advertising partners collect and use data, please refer to: <a
+                        href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google AdMob Privacy
+                        Policy</a></p>
+            </section>
+
+            <section>
+                <h2>How We Use Information</h2>
+
+                <h3>Local Data Usage</h3>
+                <ul>
+                    <li>To discover and connect to devices on your local network</li>
+                    <li>To remember your paired devices for quick reconnection</li>
+                    <li>To save your app preferences</li>
+                    <li>To provide remote control functionality</li>
+                </ul>
+
+                <h3>Advertising Data Usage</h3>
+                <ul>
+                    <li>To display relevant advertisements</li>
+                    <li>To measure ad performance</li>
+                    <li>To prevent fraud and ensure ad quality</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Data Storage</h2>
+
+                <h3>Local Storage</h3>
+                <p>All app-specific data (device pairings, preferences, credentials) is stored locally on your device.
+                    We do NOT:</p>
+                <ul>
+                    <li>Send your device pairing data to external servers</li>
+                    <li>Collect analytics or usage data about your remote control activities</li>
+                    <li>Share your device information with third parties</li>
+                    <li>Track your physical location</li>
+                </ul>
+
+                <h3>Advertising Data</h3>
+                <p>Advertising-related data is processed by our third-party advertising partners according to their
+                    respective privacy policies. You can opt out of personalized advertising through your device
+                    settings:</p>
+                <ul>
+                    <li><strong>Android:</strong> Settings → Google → Ads → Opt out of Ads Personalization</li>
+                    <li><strong>iOS:</strong> Settings → Privacy → Advertising → Limit Ad Tracking</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Data Security</h2>
+                <p>We use industry-standard encryption to protect sensitive data:</p>
+                <ul>
+                    <li>Pairing credentials are stored using Flutter Secure Storage</li>
+                    <li>On Android: Encrypted SharedPreferences with AES encryption</li>
+                    <li>On iOS: Keychain with first_unlock accessibility</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Network Permissions</h2>
+                <p>RemoteOne requires local network access to:</p>
+                <ul>
+                    <li>Discover devices using SSDP/UPnP protocols</li>
+                    <li>Communicate with smart TVs and media devices</li>
+                    <li>Send remote control commands</li>
+                </ul>
+                <div class="highlight-box">
+                    <p>We only communicate with devices on your local network. Internet access is used solely for
+                        displaying advertisements.</p>
+                </div>
+            </section>
+
+            <section>
+                <h2>Third-Party Services</h2>
+                <p>Our app uses the following third-party services:</p>
+                <ul>
+                    <li><strong>Google AdMob:</strong> For displaying advertisements. AdMob may collect device
+                        information and use cookies or similar technologies for ad personalization.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Children's Privacy</h2>
+                <p>Our app is not directed at children under 13 years of age. We do not knowingly collect personal
+                    information from children under 13. If you believe we have collected information from a child under
+                    13, please contact us immediately.</p>
+            </section>
+
+            <section>
+                <h2>Your Rights</h2>
+                <p>You have the right to:</p>
+                <ul>
+                    <li><strong>Delete all stored data</strong> by clearing app data or uninstalling the app</li>
+                    <li><strong>Remove individual paired devices</strong> from within the app</li>
+                    <li><strong>Opt out of personalized ads</strong> through your device settings</li>
+                    <li><strong>Control what devices you connect to</strong></li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Changes to This Privacy Policy</h2>
+                <p>We may update this Privacy Policy from time to time. We will notify you of any changes by updating
+                    the "Last Updated" date at the top of this policy. We encourage you to review this Privacy Policy
+                    periodically.</p>
+            </section>
+
+            <section>
+                <h2>Consent</h2>
+                <p>By using RemoteOne, you consent to:</p>
+                <ul>
+                    <li>The local storage of device and pairing information on your device</li>
+                    <li>The display of advertisements and the associated data collection by our advertising partners
+                    </li>
+                    <li>This Privacy Policy and its terms</li>
+                </ul>
+            </section>
+
+            <section class="contact-section">
+                <h2>Contact Us</h2>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <a href="mailto:sagarrawatuk2@gmail.com" class="email-link">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                        <polyline points="22,6 12,13 2,6" />
+                    </svg>
+                    sagarrawatuk2@gmail.com
+                </a>
+            </section>
+        </main>
+
+        <footer>
+            <p><em>This privacy policy is effective as of December 2025.</em></p>
+        </footer>
+    </div>
+</body>
+
+</html>
